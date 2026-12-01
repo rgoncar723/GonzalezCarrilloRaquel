@@ -1,0 +1,20 @@
+info:
+  name: Ejercicio 6
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/rooms?minCapacity=10"
+  params:
+    - name: minCapacity
+      value: "10"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

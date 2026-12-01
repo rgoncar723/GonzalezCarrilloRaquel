@@ -1,0 +1,24 @@
+info:
+  name: Ejercicio 2
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/rooms"
+  body:
+    type: json
+    data: |-
+      {
+        "name" : "Sala B",
+        "capacity" : 4,
+        "projector" : false
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

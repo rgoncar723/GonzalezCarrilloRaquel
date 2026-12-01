@@ -1,0 +1,79 @@
+1. POST
+Location: http://localhost:8080/api/rooms/1
+Código : 201 Created
+2. POST
+Location: http://localhost:8080/api/rooms/2
+Código : 201 Created
+3. POST
+Location: http://localhost:8080/api/rooms/3
+Código : 201 Created
+4 POST
+Location: http://localhost:8080/api/rooms/4
+Código : 201 Created
+5 GET
+Código: 200 OK
+6 GET
+Código : 200 OK
+[
+  {
+    "id": 1,
+    "name": "Sala A",
+    "capacity": 10,
+    "projector": true
+  }
+]
+7 GET
+Código : 200 OK
+[] (No hay ninguna sala que cumpla con las dos condiciones)
+8 GET
+Codigo : 200 OK
+[]
+9 GET
+Código : 200 OK
+[] (No hay ninguna sala que cumpla con las dos condiciones)
+10 GET
+Código : 404 Not Found
+{
+  "detail": "No existe ninguna habitación con id 99\n",
+  "status": 404,
+  "title": "Habitación no encontrada..."
+}
+11 POST
+Código 404 Bad Request
+{
+  "detail": "Los datos enviados no son válidos...",
+  "status": 400,
+  "title": "Error de validación...",
+  "errors": {
+    "name": "El nombre de la sala es obligatoria; El nombre debe contar con una longitud entre 2 y 50 caracteres \n",
+    "projector": "Es obligatorio indicar si tiene projector o no (true o false)",
+    "capacity": "La capacidad debe ser de al menos de 1"
+  }
+}
+12 POST
+Código : 409 Conflict
+{
+  "detail": "El nombre: Sala a ya esta registrado por una sala",
+  "status": 409,
+  "title": "El nombre de esta habitación ya existe..."
+}
+13 PUT
+Código : 200 OK
+{
+  "id": 2,
+  "name": "Sala B",
+  "capacity": 6,
+  "projector": true
+}
+14 DELETE
+Código : 204 No Content
+15 GET
+Código : 404 Not Found
+{
+  "detail": "No existe ninguna habitación con id 3\n",
+  "status": 404,
+  "title": "Habitación no encontrada..."
+}
+16 GET
+Código : 200 OK
+[]
